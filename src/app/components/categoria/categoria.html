@@ -1,0 +1,34 @@
+<div class="container mt-4" #formularioCategoria>
+
+  <h2>{{ editar ? 'Editar Categoría' : 'Agregar Categoría' }}</h2>
+
+  <form (ngSubmit)="guardar(formCategoria)" #formCategoria="ngForm" novalidate>
+    <div class="row">
+      <div class="col-md-6 mb-2">
+        <input class="form-control" type="text" placeholder="Categoría" [(ngModel)]="categoria.categoria"
+          name="categoria" required #categoriaField="ngModel"
+          [ngClass]="{'is-invalid': categoriaField.invalid && categoriaField.touched}">
+      </div>
+
+      <div class="col-md-6 mb-2">
+        <input class="form-control" type="text" placeholder="Descripción" [(ngModel)]="categoria.descripcion"
+          name="descripcion" required #descripcion="ngModel"
+          [ngClass]="{'is-invalid': descripcion.invalid && descripcion.touched}">
+      </div>
+    </div>
+
+    <button type="submit" class="btn btn-primary me-2" [disabled]="formCategoria.invalid">
+      <mat-icon>{{ editar ? 'edit' : 'add' }}</mat-icon>
+      {{ editar ? 'Actualizar' : 'Agregar' }}
+    </button>
+    <button type="button" class="btn btn-secondary" *ngIf="editar" (click)="editarCategoriaCancelar(formCategoria)">
+      <mat-icon>close</mat-icon>
+      Cancelar
+    </button>
+  </form>
+
+  <hr class="my-4" />
+  <mat-form-field appearance="fill" class="w-100">
+    <mat-label>Buscar</mat-label>
+    <input matInput (keyup)="aplicarFiltro($event)" placeholder="Buscar categoría...">
+  </mat-form-field>
