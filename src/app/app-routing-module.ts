@@ -10,6 +10,8 @@ const routes: Routes = [
   { path: 'autores', component: AutorComponent },
   { path: 'categorias', component: CategoriaComponent },
   { path: '', redirectTo: '/clientes', pathMatch: 'full' } // ruta por defecto
+  { path: 'libros', component: LibroComponent }
+
 ];
 
 @NgModule({

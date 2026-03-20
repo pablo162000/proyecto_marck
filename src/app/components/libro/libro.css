@@ -1,0 +1,21 @@
+/* Estilos para la portada y tabla de libros */
+.imagen-container {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.imagen-portada {
+  width: 400px;
+  height: 500px;
+  object-fit: contain;
+  border: 1px solid #ccc;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+  padding: 5px;
+  border-radius: 4px;
+}
+
+.table-responsive {
+  margin-top: 20px;
+}

@@ -7,7 +7,7 @@ import { Autor } from '../models/autor.model';
   providedIn: 'root',
 })
 export class AutorService {
-  private baseURL = "http://localhost:8080/api/autores";
+  private baseURL = "http://localhost:8080/api/libros";
 
   constructor(private http: HttpClient) { }
 

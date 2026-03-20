@@ -9,9 +9,9 @@ import { NgForm } from '@angular/forms';
 
 @Component({
   selector: 'app-autor',
-  standalone: false,
   templateUrl: './autor.html',
-  styleUrl: './autor.css',
+  styleUrls: ['./autor.css'],
+  standalone: false  // <--- Solo añade esto y el error NG6008 morirá al instante   // ✅ corregido: plural
 })
 export class AutorComponent implements OnInit {
 

@@ -9,9 +9,9 @@ import { NgForm } from '@angular/forms';
 
 @Component({
   selector: 'app-categoria',
-  standalone: false,
   templateUrl: './categoria.html',
-  styleUrl: './categoria.css',
+  styleUrls: ['./categoria.css'],
+  standalone: false  // <--- Solo añade esto y el error NG6008 morirá al instante   // ✅ corregido: plural
 })
 export class CategoriaComponent implements OnInit {
 
@@ -61,11 +61,11 @@ export class CategoriaComponent implements OnInit {
 
   delete(): void {
     Swal.fire({
-      title: '¿Desea eliminar el dato?',
+      title: '¿Desea eliminar la categoría?',
       text: 'Esta acción no se puede deshacer',
       icon: 'warning',
       showCancelButton: true,
-      confirmButtonText: 'Si, eliminar',
+      confirmButtonText: 'Sí, eliminar',
       cancelButtonText: 'Cancelar',
       confirmButtonColor: '#d33',
       cancelButtonColor: '#3085d6'
@@ -109,7 +109,7 @@ export class CategoriaComponent implements OnInit {
     }
   }
 
-  aplicarFiltro(event: Event) {
+  aplicarFiltro(event: Event): void {
     const filtro = (event.target as HTMLInputElement).value;
     this.dataSource.filter = filtro.trim().toLowerCase();
   }

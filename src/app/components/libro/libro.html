@@ -1,0 +1,130 @@
+<div class="container mt-4">
+  <h2>Gestión de Libros</h2>
+
+  <div class="d-flex justify-content-center mb-3">
+    <button mat-raised-button color="primary" (click)="abrirModal()">
+      <mat-icon>add</mat-icon> Agregar Libro
+    </button>
+  </div>
+
+  <mat-form-field appearance="fill" class="w-100">
+    <mat-label>Buscar</mat-label>
+    <input matInput (keyup)="filtroLibro($event)" placeholder="Buscar libro...">
+  </mat-form-field>
+
+  <div class="table-responsive">
+    <table mat-table [dataSource]="dataSource" matSort class="mat-elevation-z8 w-100">
+
+      <!-- Botón detalles -->
+      <ng-container matColumnDef="detalles">
+        <th mat-header-cell *matHeaderCellDef></th>
+        <td mat-cell *matCellDef="let libro">
+          <button mat-icon-button color="primary" (click)="abrirModalDetalles(libro)">
+            <mat-icon>visibility</mat-icon>
+          </button>
+        </td>
+      </ng-container>
+
+      <!-- Columnas principales -->
+      <ng-container matColumnDef="idLibro">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>ID</th>
+        <td mat-cell *matCellDef="let libro">{{ libro.idLibro }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="titulo">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Título</th>
+        <td mat-cell *matCellDef="let libro">{{ libro.titulo }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="editorial">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Editorial</th>
+        <td mat-cell *matCellDef="let libro">{{ libro.editorial }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="edicion">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Edición</th>
+        <td mat-cell *matCellDef="let libro">{{ libro.edicion }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="idioma">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Idioma</th>
+        <td mat-cell *matCellDef="let libro">{{ libro.idioma }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="fechaPublicacion">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Fecha Publicación</th>
+        <td mat-cell *matCellDef="let libro">{{ libro.fechaPublicacion | date:'yyyy-MM-dd' }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="numEjemplares">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Ejemplares</th>
+        <td mat-cell *matCellDef="let libro">{{ libro.numEjemplares }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="precio">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Precio</th>
+        <td mat-cell *matCellDef="let libro">{{ libro.precio | currency }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="autor">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Autor</th>
+        <td mat-cell *matCellDef="let libro">{{ nombreCompletoAutor(libro.autor) }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="categoria">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Categoría</th>
+        <td mat-cell *matCellDef="let libro">{{ libro.categoria?.categoria }}</td>
+      </ng-container>
+
+      <!-- Acciones -->
+      <ng-container matColumnDef="acciones">
+        <th mat-header-cell *matHeaderCellDef>Acciones</th>
+        <td mat-cell *matCellDef="let libro">
+          <div class="d-flex gap-1">
+            <button class="btn btn-warning btn-sm me-1" (click)="abrirModal(libro)">
+              <mat-icon>edit</mat-icon>
+            </button>
+            <button class="btn btn-danger btn-sm" (click)="delete(libro)">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </div>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="mostrarColumnas"></tr>
+      <tr mat-row *matRowDef="let row; columns: mostrarColumnas;"></tr>
+    </table>
+    <mat-paginator [pageSize]="5" [pageSizeOptions]="[5, 10, 25]" showFirstLastButtons></mat-paginator>
+  </div>
+</div>
+
+<!-- Modal para agregar/editar libro -->
+<ng-template #modalLibro>
+  <h2 mat-dialog-title>{{ editar ? 'Editar Libro' : 'Agregar Libro' }}</h2>
+  <mat-dialog-content>
+    <!-- Aquí va tu formulario de libro -->
+  </mat-dialog-content>
+  <mat-dialog-actions align="end">
+    <button mat-button (click)="cerrarModal()">Cancelar</button>
+    <button mat-raised-button color="primary" (click)="guardarLibro()">
+      {{ editar ? 'Actualizar' : 'Guardar' }}
+    </button>
+  </mat-dialog-actions>
+</ng-template>
+
+<!-- Modal para detalles del libro -->
+<ng-template #modalDetalles>
+  <h2 mat-dialog-title>Detalles del Libro</h2>
+  <mat-dialog-content *ngIf="libroSeleccionado">
+    <p><strong>Título:</strong> {{ libroSeleccionado.titulo }}</p>
+    <p><strong>Editorial:</strong> {{ libroSeleccionado.editorial }}</p>
+    <p><strong>Autor:</strong> {{ nombreCompletoAutor(libroSeleccionado.autor) }}</p>
+    <p><strong>Categoría:</strong> {{ libroSeleccionado.categoria?.categoria }}</p>
+    <div class="imagen-container">
+      <img *ngIf="libroSeleccionado.portada" [src]="libroSeleccionado.portada" alt="Portada" class="imagen-portada">
+    </div>
+  </mat-dialog-content>
+  <mat-dialog-actions align="end">
+    <button mat-button (click)="cerrarModal()">Cerrar</button>
+  </mat-dialog-actions>
+</ng-template>

@@ -1,0 +1,12 @@
+/* Estilos básicos para el formulario y la tabla de clientes */
+.container {
+  margin-top: 20px;
+}
+
+.is-invalid {
+  border-color: red;
+}
+
+.table-responsive {
+  margin-top: 20px;
+}
